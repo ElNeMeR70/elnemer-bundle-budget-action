@@ -1,0 +1,24 @@
+name: 'ElNeMeR Frontend & Binary Gzip Size Budget Guard'
+author: 'Eng. Mahmoud Bek ElNemer'
+description: 'Measures raw and gzipped asset sizes across build directories, posts a Markdown size table to Step Summary, and enforces byte budgets.'
+branding:
+  icon: 'package'
+  color: 'yellow'
+inputs:
+  dist-dir:
+    description: 'Build output folder to measure'
+    required: false
+    default: 'dist'
+  max-gzip-kb:
+    description: 'Maximum total gzipped size in KB'
+    required: false
+    default: '250'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run ElNeMeR Frontend & Binary Gzip Size Budget Guard
+      shell: bash
+      env:
+        INPUT_DIST_DIR: ${{ inputs.dist-dir }}
+        INPUT_MAX_GZIP_KB: ${{ inputs.max-gzip-kb }}
+      run: python3 "${{ github.action_path }}/entrypoint.py"
